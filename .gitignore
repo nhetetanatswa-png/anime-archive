@@ -1,5 +1,5 @@
-.vercel/
-.env*
-*.csv
 node_modules/
-.DS_Store
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
