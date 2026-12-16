@@ -4,7 +4,10 @@ import vocab from "./vocabulary.json";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL,
   key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const db = url && key ? createClient(url, key) : null;
-export const demo = !url && !key && process.env.NODE_ENV === "development";
+export const demo =
+  !url && !key &&
+  (process.env.NODE_ENV === "development" ||
+    process.env.NEXT_PUBLIC_ARCHIVE_DEMO === "true");
 export function vocabulary() {
   return [
     ...Object.entries(vocab.tags).flatMap(([Category, ts]) =>
